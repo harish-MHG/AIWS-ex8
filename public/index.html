@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Registration</title>
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+    <main class="card">
+        <h1>Event Registration</h1>
+        <p class="hint">Select up to 3 events.</p>
+
+        <form action="/register" method="POST" id="registrationForm">
+            <label for="regno">Register Number</label>
+            <input type="text" id="regno" name="regno" required />
+
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+
+            <fieldset>
+                <legend>Choose Events (max 3)</legend>
+                <label><input type="checkbox" name="events" value="Coding Challenge" /> Coding Challenge</label>
+                <label><input type="checkbox" name="events" value="Debugging Contest" /> Debugging Contest</label>
+                <label><input type="checkbox" name="events" value="Web Design" /> Web Design</label>
+                <label><input type="checkbox" name="events" value="Quiz Competition" /> Quiz Competition</label>
+                <label><input type="checkbox" name="events" value="Paper Presentation" /> Paper Presentation</label>
+            </fieldset>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p><a href="/admin.html">Go to Admin Search</a></p>
+    </main>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        form.addEventListener('submit', (e) => {
+            const selected = [...document.querySelectorAll('input[name="events"]:checked')];
+            if (selected.length === 0) {
+                e.preventDefault();
+                alert('Please select at least one event.');
+                return;
+            }
+            if (selected.length > 3) {
+                e.preventDefault();
+                alert('You can select a maximum of 3 events.');
+            }
+        });
+    </script>
+</body>
+
+</html>
